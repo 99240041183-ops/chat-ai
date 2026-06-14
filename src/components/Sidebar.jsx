@@ -1,17 +1,27 @@
 import React from 'react';
 
-export default function Sidebar() {
-  // Placeholder chat list – could be replaced with real history later
-  const chats = ['Chat 1', 'Chat 2', 'Chat 3'];
+export default function Sidebar({ onNewChat }) {
+  // Mock history
+  const history = [
+    "What is React?",
+    "How to build a Chatbot",
+    "Tailwind vs CSS Modules",
+    "Explain Quantum Computing"
+  ];
 
   return (
     <aside className="sidebar glass">
-      <h2>Chats</h2>
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-        {chats.map((c, i) => (
-          <li key={i} style={{ padding: '0.5rem 0' }}>{c}</li>
+      <button className="new-chat-btn" onClick={onNewChat}>
+        <span>+</span> New Chat
+      </button>
+      
+      <div className="chat-history">
+        {history.map((item, idx) => (
+          <div key={idx} className="history-item">
+            💬 {item}
+          </div>
         ))}
-      </ul>
+      </div>
     </aside>
   );
 }
